@@ -108,6 +108,6 @@ Import these classes from `models`. The example shows how to bind a normalized s
 
 ## Contact and funding
 
-The corresponding authors are [En Yu](mailto:en.yu-1@uts.edu.au) and [Jie Lu](mailto:Jie.Lu@uts.edu.au).
+If you have any questions or would like to discuss PIANO further, please contact me at [wei.duan@uts.edu.au](mailto:wei.duan@uts.edu.au).
 
 This work is supported by the Australian Research Council under Australian Laureate Fellowships FL190100149.
