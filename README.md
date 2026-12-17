@@ -8,14 +8,24 @@ University of Technology Sydney
 
 [Quick start](#quick-start) · [Synthetic forecasting](docs/experiments.md) · [PubMed](benchmarks/README.md) · [Ocean and SEVIR](docs/forecasting.md) · [Citation](#citation)
 
-PIANO learns how far information should travel on a graph as the system evolves. At each evaluation of a neural ODE, a controller uses the current hidden state and time to assign probabilities to walk lengths from zero to $L$. The spatial operator is
+PIANO learns **how far information travels** across a graph and **how strongly each node responds** as the system evolves.
+
+![Figure 1. A calm state favors shorter walks and an extreme event favors longer walks. The gate gives the blue hub a stronger update than the orange peripheral node in this example.](docs/figures/figure-1-piano.png)
+
+**Figure 1. Two controls for propagation.** As the signal changes, the controller adjusts the weights $\alpha$ assigned to short and long walks. The optional gate $\gamma$ scales the update at each node.
+
+At each evaluation of the neural ODE, the controller uses the current hidden state and time to assign probabilities to walk lengths from zero to $L$. The spatial operator is
 
 $$
 M_\theta(H,t) H = \sum_{k=0}^{L} \alpha_k(H,t)\, \widehat A^k H,
 \qquad \alpha_k \geq 0, \quad \sum_{k=0}^{L} \alpha_k = 1.
 $$
 
-The [sparse implementation](models/operators.py) evaluates this polynomial with $L$ sparse matrix products. An optional gate uses closed walks and local features to modulate the update at each node.
+The [sparse implementation](models/operators.py) evaluates this polynomial with $L$ sparse matrix products.
+
+![Figure 3. A kite graph and a table of closed walks of lengths one, two and three. The blue hub has counts of 0, 4 and 8. The orange tip has counts of 0, 1 and 0.](docs/figures/figure-3-closed-walks.png)
+
+**Figure 3. How the gate distinguishes a hub from a leaf.** In this graph without self-loops, eight three-step walks return to the blue hub and none return to the orange tip. PIANO adds self-loops, normalizes by degree and combines the resulting return weights with each node’s features to compute its gate.
 
 ## Quick start
 
