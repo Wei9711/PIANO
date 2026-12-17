@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying ICLR 2027 paper when you use PIANO."
+type: software
+title: "PIANO: Path-Integral Adaptive Neural ODEs on Graphs"
+repository-code: "https://github.com/Wei9711/PIANO"
+authors:
+  - family-names: Duan
+    given-names: Wei
+  - family-names: Xuan
+    given-names: Junyu
+  - family-names: Yu
+    given-names: En
+  - family-names: Yang
+    given-names: Xiaoyu
+  - family-names: Lu
+    given-names: Jie
+preferred-citation:
+  type: conference-paper
+  authors:
+    - family-names: Duan
+      given-names: Wei
+    - family-names: Xuan
+      given-names: Junyu
+    - family-names: Yu
+      given-names: En
+    - family-names: Yang
+      given-names: Xiaoyu
+    - family-names: Lu
+      given-names: Jie
+  title: "PIANO: Path-Integral Adaptive Neural ODEs on Graphs"
+  collection-title: "International Conference on Learning Representations"
+  year: 2027
